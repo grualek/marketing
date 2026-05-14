@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aleksandar Grujoski — Digital Marketing That Moves Numbers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --surface: #141414;
+            --surface-2: #1a1a1a;
+            --border: #222;
+            --border-light: #333;
+            --text: #f0efe9;
+            --text-muted: #8a8880;
+            --text-dim: #5a5850;
+            --accent: #c8ff00;
+            --accent-dim: #a3cc00;
+            --red: #ff4d4d;
+            --green: #00d26a;
+            --serif: 'Instrument Serif', Georgia, serif;
+            --sans: 'DM Sans', -apple-system, sans-serif;
+        }
+ 
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+ 
+        body {
+            font-family: var(--sans);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+ 
+        ::selection {
+            background: var(--accent);
+            color: var(--bg);
+        }
+ 
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        a:hover { opacity: 0.8; }
+ 
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10,10,10,0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+ 
+        .nav-logo {
+            font-family: var(--sans);
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: -0.02em;
+            color: var(--text);
+        }
+ 
+        .nav-logo span {
+            color: var(--accent);
+        }
+ 
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+ 
+        .nav-links a {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+ 
+        .nav-links a:hover {
+            color: var(--text);
+            opacity: 1;
+        }
+ 
+        .nav-cta {
+            font-size: 0.85rem !important;
+            color: var(--bg) !important;
+            background: var(--accent);
+            padding: 0.55rem 1.25rem;
+            border-radius: 100px;
+            font-weight: 600 !important;
+            transition: transform 0.2s, box-shadow 0.2s !important;
+        }
+ 
+        .nav-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(200,255,0,0.25);
+            opacity: 1 !important;
+        }
+ 
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 8rem 2rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+ 
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards 0.2s;
+        }
+ 
+        .hero-tag::before {
+            content: '';
+            width: 2rem;
+            height: 2px;
+            background: var(--accent);
+        }
+ 
+        .hero h1 {
+            font-family: var(--serif);
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            line-height: 1.05;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards 0.4s;
+        }
+ 
+        .hero h1 em {
+            font-style: italic;
+            color: var(--accent);
+        }
+ 
+        .hero-sub {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 560px;
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards 0.6s;
+        }
+ 
+        .hero-ctas {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 4rem;
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards 0.8s;
+        }
+ 
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.85rem 2rem;
+            background: var(--accent);
+            color: var(--bg);
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-radius: 100px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+ 
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(200,255,0,0.2);
+            color: var(--bg);
+            opacity: 1;
+        }
+ 
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.85rem 2rem;
+            background: transparent;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.95rem;
+            border-radius: 100px;
+            border: 1px solid var(--border-light);
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+        }
+ 
+        .btn-secondary:hover {
+            border-color: var(--text-muted);
+            background: var(--surface);
+            color: var(--text);
+            opacity: 1;
+        }
+ 
+        .hero-trust {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards 1s;
+        }
+ 
+        .trust-item {
+            display: flex;
+            flex-direction: column;
+        }
+ 
+        .trust-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text);
+        }
+ 
+        .trust-label {
+            font-size: 0.78rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            font-weight: 500;
+        }
+ 
+        /* SECTIONS */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+ 
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+ 
+        .section-label::before {
+            content: '';
+            width: 1.5rem;
+            height: 2px;
+            background: var(--accent);
+        }
+ 
+        .section-title {
+            font-family: var(--serif);
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1.15;
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+ 
+        .section-desc {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin-bottom: 3rem;
+        }
+ 
+        /* DIVIDER */
+        .divider {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+ 
+        .divider hr {
+            border: none;
+            height: 1px;
+            background: var(--border);
+        }
+ 
+        /* STATS GRID */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+ 
+        .stat-card {
+            background: var(--surface);
+            padding: 2rem;
+            text-align: center;
+        }
+ 
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1;
+            margin-bottom: 0.25rem;
+        }
+ 
+        .stat-number.green { color: var(--green); }
+        .stat-number.accent { color: var(--accent); }
+ 
+        .stat-context {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+ 
+        /* CASE STUDIES */
+        .case-study {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            transition: border-color 0.3s;
+        }
+ 
+        .case-study:hover {
+            border-color: var(--border-light);
+        }
+ 
+        .case-header {
+            padding: 2.5rem 2.5rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+ 
+        .case-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+ 
+        .case-industry {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+        }
+ 
+        .case-title {
+            font-family: var(--serif);
+            font-size: 1.75rem;
+            line-height: 1.2;
+        }
+ 
+        .case-hero-stat {
+            text-align: right;
+        }
+ 
+        .case-hero-stat .stat-number {
+            font-size: 2.5rem;
+        }
+ 
+        .case-body {
+            padding: 2rem 2.5rem 2.5rem;
+        }
+ 
+        .case-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+ 
+        .case-block h4 {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-dim);
+            margin-bottom: 0.6rem;
+        }
+ 
+        .case-block p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.65;
+        }
+ 
+        .case-outcomes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+ 
+        .outcome-item {
+            background: var(--surface-2);
+            padding: 1.25rem;
+            text-align: center;
+        }
+ 
+        .outcome-value {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--green);
+            letter-spacing: -0.02em;
+        }
+ 
+        .outcome-label {
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 0.2rem;
+        }
+ 
+        .case-takeaway {
+            background: var(--surface-2);
+            border-left: 3px solid var(--accent);
+            padding: 1.25rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 1.5rem;
+        }
+ 
+        .case-takeaway p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+ 
+        .case-takeaway strong {
+            color: var(--text);
+            font-style: normal;
+        }
+ 
+        .case-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent);
+            padding: 0.5rem 0;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+ 
+        .case-link:hover {
+            border-bottom-color: var(--accent);
+            opacity: 1;
+        }
+ 
+        .case-link svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.2s;
+        }
+ 
+        .case-link:hover svg {
+            transform: translateX(3px);
+        }
+ 
+        /* PROCESS */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            counter-reset: step;
+        }
+ 
+        .process-step {
+            background: var(--surface);
+            padding: 2.5rem 2rem;
+            counter-increment: step;
+            position: relative;
+        }
+ 
+        .process-step::before {
+            content: counter(step, decimal-leading-zero);
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--border-light);
+            line-height: 1;
+            margin-bottom: 1rem;
+            display: block;
+            letter-spacing: -0.03em;
+        }
+ 
+        .process-step h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+ 
+        .process-step p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+ 
+        /* WHY ME */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+ 
+        .why-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+ 
+        .why-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+ 
+        .why-card h3 span {
+            font-size: 1.1rem;
+        }
+ 
+        .why-card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+        }
+ 
+        /* BRANDS */
+        .brands-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+ 
+        .brand-pill {
+            padding: 0.5rem 1.25rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+ 
+        .industries-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+ 
+        .industry-tag {
+            padding: 0.4rem 1rem;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 500;
+        }
+ 
+        /* FINAL CTA */
+        .final-cta {
+            text-align: center;
+            padding: 8rem 2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+ 
+        .final-cta h2 {
+            font-family: var(--serif);
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+ 
+        .final-cta h2 em {
+            color: var(--accent);
+            font-style: italic;
+        }
+ 
+        .final-cta p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+        }
+ 
+        .final-cta .hero-ctas {
+            justify-content: center;
+            opacity: 1;
+            animation: none;
+        }
+ 
+        .final-note {
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+        }
+ 
+        /* FOOTER */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+ 
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+ 
+        .footer-inner p {
+            font-size: 0.82rem;
+            color: var(--text-dim);
+        }
+ 
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+ 
+        .footer-links a {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+ 
+        /* ANIMATIONS */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+ 
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+ 
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+ 
+        /* GRAIN OVERLAY */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.025;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            z-index: 9999;
+        }
+ 
+        /* MOBILE NAV */
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+ 
+        .nav-toggle svg {
+            width: 24px;
+            height: 24px;
+        }
+ 
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 1.25rem;
+            }
+ 
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--bg);
+                border-bottom: 1px solid var(--border);
+                flex-direction: column;
+                padding: 1.5rem;
+                gap: 1rem;
+            }
+ 
+            .nav-links.open {
+                display: flex;
+            }
+ 
+            .nav-toggle {
+                display: block;
+            }
+ 
+            .hero {
+                padding: 7rem 1.25rem 3rem;
+            }
+ 
+            .hero-trust {
+                gap: 2rem;
+            }
+ 
+            section {
+                padding: 4rem 1.25rem;
+            }
+ 
+            .case-header {
+                padding: 1.5rem 1.5rem 0;
+            }
+ 
+            .case-body {
+                padding: 1.5rem;
+            }
+ 
+            .case-hero-stat {
+                text-align: left;
+            }
+ 
+            .case-hero-stat .stat-number {
+                font-size: 2rem;
+            }
+ 
+            .stat-number {
+                font-size: 2rem;
+            }
+ 
+            .process-step {
+                padding: 2rem 1.5rem;
+            }
+ 
+            .footer-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+ 
+            .final-cta {
+                padding: 5rem 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+ 
+<!-- NAV -->
+<nav>
+    <a href="#" class="nav-logo">AG<span>.</span></a>
+    <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Toggle menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="nav-links">
+        <a href="#proof">Results</a>
+        <a href="#cases">Case Studies</a>
+        <a href="#process">Process</a>
+        <a href="#why">Why Me</a>
+        <a href="mailto:grualek@gmail.com" class="nav-cta">Get in Touch</a>
+    </div>
+</nav>
+ 
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-tag">Digital Marketing Specialist</div>
+    <h1>I don't sell marketing.<br>I sell <em>measurable growth.</em></h1>
+    <p class="hero-sub">SEO strategist and digital marketer who's driven 2900% organic traffic growth for global brands and recovered sites from near-death. If you can't measure it, I didn't do it.</p>
+    <div class="hero-ctas">
+        <a href="mailto:grualek@gmail.com" class="btn-primary">
+            Let's Talk
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="#cases" class="btn-secondary">View Case Studies</a>
+    </div>
+    <div class="hero-trust">
+        <div class="trust-item">
+            <span class="trust-number">5+</span>
+            <span class="trust-label">Years in SEO & Digital</span>
+        </div>
+        <div class="trust-item">
+            <span class="trust-number">15.7M+</span>
+            <span class="trust-label">Impressions Generated</span>
+        </div>
+        <div class="trust-item">
+            <span class="trust-number">606K+</span>
+            <span class="trust-label">Organic Clicks Driven</span>
+        </div>
+        <div class="trust-item">
+            <span class="trust-number">6+</span>
+            <span class="trust-label">Markets Managed</span>
+        </div>
+    </div>
+</section>
+ 
+<div class="divider"><hr></div>
+ 
+<!-- PROOF OVER PROMISES -->
+<section id="proof" class="reveal">
+    <div class="section-label">Proof Over Promises</div>
+    <h2 class="section-title">Numbers that don't need explaining.</h2>
+    <p class="section-desc">These aren't projections or "potential results." These are real metrics from real campaigns, verified in Google Analytics and Search Console.</p>
+ 
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number green">2900%</div>
+            <div class="stat-context">Organic traffic growth<br>Nestlé Baby&me Serbia</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number green">1365%</div>
+            <div class="stat-context">Organic traffic growth<br>Nestlé Baby&me Croatia</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number green">75%</div>
+            <div class="stat-context">Revenue increase (organic)<br>Shopito YoY</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number accent">#1</div>
+            <div class="stat-context">Google ranking achieved<br>vs. SE Ranking, Backlinko, Neil Patel</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number green">105K</div>
+            <div class="stat-context">Monthly active users<br>after 95% traffic recovery</div>
+        </div>
+    </div>
+</section>
+ 
+<div class="divider"><hr></div>
+ 
+<!-- CASE STUDIES -->
+<section id="cases">
+    <div class="section-label">Case Studies</div>
+    <h2 class="section-title">The work. The results. The receipts.</h2>
+    <p class="section-desc">Every case study below links to full documentation with real GA4 and Search Console screenshots. No mockups, no fluff.</p>
+ 
+    <!-- CASE 1: SHOPITO -->
+    <div class="case-study reveal">
+        <div class="case-header">
+            <div class="case-meta">
+                <div class="case-industry">E-Commerce — Shopito</div>
+                <h3 class="case-title">95% Traffic Loss to Record Growth</h3>
+            </div>
+            <div class="case-hero-stat">
+                <div class="stat-number green">+75%</div>
+                <div class="stat-context">Revenue from organic YoY</div>
+            </div>
+        </div>
+        <div class="case-body">
+            <div class="case-grid">
+                <div class="case-block">
+                    <h4>The Problem</h4>
+                    <p>A botched website migration in September 2024 wiped out 95% of organic traffic overnight. The e-commerce brand was facing an existential threat — revenue from organic was in freefall, and key product pages had disappeared from Google entirely.</p>
+                </div>
+                <div class="case-block">
+                    <h4>The Strategy</h4>
+                    <p>Comprehensive technical audit to identify every broken redirect, orphaned page, and crawl error from the migration. Then a phased recovery plan: fix the technical foundation first, rebuild content authority second, and optimize for conversions third.</p>
+                </div>
+                <div class="case-block">
+                    <h4>The Execution</h4>
+                    <p>Full redirect mapping, canonical cleanup, index management, and site architecture restructuring. Followed by strategic content optimization, keyword targeting aligned with commercial intent, and SERP meta refinement to maximize CTR on recovered rankings.</p>
+                </div>
+            </div>
+ 
+            <div class="case-outcomes">
+                <div class="outcome-item">
+                    <div class="outcome-value">105K</div>
+                    <div class="outcome-label">Monthly Active Users</div>
+                </div>
+                <div class="outcome-item">
+                    <div class="outcome-value">+64%</div>
+                    <div class="outcome-label">Clicks (3mo YoY)</div>
+                </div>
+                <div class="outcome-item">
+                    <div class="outcome-value">+83%</div>
+                    <div class="outcome-label">Impressions (3mo YoY)</div>
+                </div>
+                <div class="outcome-item">
+                    <div class="outcome-value">8.8%</div>
+                    <div class="outcome-label">CTR (from 4.8%)</div>
+                </div>
+                <div class="outcome-item">
+                    <div class="outcome-value">Pos. 7</div>
+                    <div class="outcome-label">Avg Ranking (from 12)</div>
+                </div>
+            </div>
+ 
+            <div class="case-takeaway">
+                <p><strong>Key takeaway:</strong> Recovery isn't just about fixing what broke — it's about rebuilding better. Shopito didn't just recover. They outperformed their pre-crisis numbers while navigating Google's AI Overview rollout and multiple algorithm updates.</p>
+            </div>
+ 
+            <a href="https://docs.google.com/presentation/d/1GmNuDotlb7Kc59uLT_GJrF0MxnEXI8WCZg9cqOtWXwk/edit?usp=sharing" target="_blank" class="case-link">
+                View full Shopito case study (GA4 + GSC)
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+        </div>
+    </div>
+ 
+    <!-- CASE 2: NESTLÉ -->
+    <div class="case-study reveal">
+        <div class="case-header">
+            <div class="case-meta">
+                <div class="case-industry">FMCG / Global Brand — Nestlé (via Universal Media)</div>
+                <h3 class="case-title">Multi-Regional SEO for Global Brands</h3>
+            </div>
+            <div class="case-hero-stat">
+                <div class="stat-number green">2900%</div>
+                <div class="stat-context">Organic growth (Baby&me Serbia)</div>
+            </div>
+        </div>
+        <div class="case-body">
+            <div class="case-grid">
+                <div class="case-block">
+                    <h4>The Problem</h4>
+                    <p>Nestlé's Balkan market brands — Maggi, Purina, Baby&me, Nescafé, Starbucks, Dolce Gusto — had minimal organic presence across Serbia, Croatia, Macedonia, and Slovenia. Rankings were stuck at positions 12–15, and organic wasn't a meaningful revenue channel.</p>
+                </div>
+                <div class="case-block">
+                    <h4>The Strategy</h4>
+                    <p>Market-by-market SEO strategy built on keyword clustering, search intent mapping, and content localization. Rather than a one-size-fits-all approach, each brand and market got a tailored plan based on competitive gaps and user behavior.</p>
+                </div>
+                <div class="case-block">
+                    <h4>The Execution</h4>
+                    <p>Two years of consistent technical SEO improvements, content strategy implementation, keyword optimization, and cross-functional collaboration with international teams. Comprehensive reporting via GA, Search Console, and BrightEdge to track every metric.</p>
+                </div>
+            </div>
+ 
+            <div class="case-outcomes">
+                <div class="outcome-item">
+                    <div class="outcome-value">2900%</div>
+                    <div class="outcome-label">Baby&me Serbia</div>
+                </div>
+                <div class="outcome-item">
+                    <div class="outcome-value">1365%</div>
+                    <div class="outcome-label">Baby&me Croatia</div>
+                </div>
+                <div class="outcome-item">
+                    <div class="outcome-value">400%</div>
+                    <div class="outcome-label">Maggi Serbia</div>
+                </div>
+                <div class="outcome-item">
+                    <div class="outcome-value">606K</div>
+                    <div class="outcome-label">Clicks (Purina Serbia)</div>
+                </div>
+                <div class="outcome-item">
+                    <div class="outcome-value">15.7M</div>
+                    <div class="outcome-label">Impressions (Purina)</div>
+                </div>
+            </div>
+ 
+            <div class="case-takeaway">
+                <p><strong>Key takeaway:</strong> Global brand SEO isn't about scale — it's about specificity. Each market has different search behavior, different competition, and different content needs. The brands that won were the ones where we treated every market like its own campaign.</p>
+            </div>
+ 
+            <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+                <a href="https://docs.google.com/presentation/d/1tgHbLMX3nK-jQUi28EbzUU3UN9NVC355L_sfI6c6oYQ/edit?usp=sharing" target="_blank" class="case-link">
+                    View Google Analytics results
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+                <a href="https://docs.google.com/presentation/d/1nWedGK41gOsDFKukhd6Oa4w1XxZpXmeD5nyaX3gNukc/edit?usp=sharing" target="_blank" class="case-link">
+                    View Search Console results
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+ 
+    <!-- CASE 3: VISIBLE SERP -->
+    <div class="case-study reveal">
+        <div class="case-header">
+            <div class="case-meta">
+                <div class="case-industry">SEO SaaS / Content — Visible SERP</div>
+                <h3 class="case-title">Young Domain to #1 on Google</h3>
+            </div>
+            <div class="case-hero-stat">
+                <div class="stat-number accent">#1</div>
+                <div class="stat-context">Google for "semantic SEO automation"</div>
+            </div>
+        </div>
+        <div class="case-body">
+            <div class="case-grid">
+                <div class="case-block">
+                    <h4>The Problem</h4>
+                    <p>A brand-new domain in the highly competitive SEO niche, going up against established players with 10+ years of domain authority — SE Ranking, Backlinko, SEO AI, Neil Patel, and Semrush. Zero existing authority, zero backlink profile.</p>
+                </div>
+                <div class="case-block">
+                    <h4>The Strategy</h4>
+                    <p>Topical authority-first approach. Instead of chasing random keywords, built a structured content network around semantic SEO — pillar pages, supporting clusters, and internal linking designed to prove expertise to Google faster than domain age alone could.</p>
+                </div>
+                <div class="case-block">
+                    <h4>The Execution</h4>
+                    <p>Strategic content production, advanced keyword clustering, semantic SEO frameworks, guest posting, broken link building, and digital PR. Managed a content team to scale production while maintaining quality and search intent alignment.</p>
+                </div>
+            </div>
+ 
+            <div class="case-outcomes">
+                <div class="outcome-item">
+                    <div class="outcome-value">#1</div>
+                    <div class="outcome-label">Google Ranking</div>
+                </div>
+                <div class="outcome-item">
+                    <div class="outcome-value">284</div>
+                    <div class="outcome-label">Clicks (3 months)</div>
+                </div>
+                <div class="outcome-item">
+                    <div class="outcome-value">32.9K</div>
+                    <div class="outcome-label">Impressions (3 months)</div>
+                </div>
+                <div class="outcome-item">
+                    <div class="outcome-value">1.5K/day</div>
+                    <div class="outcome-label">Peak Impressions</div>
+                </div>
+            </div>
+ 
+            <div class="case-takeaway">
+                <p><strong>Key takeaway:</strong> Domain age is overrated. Topical authority, strategic content architecture, and disciplined execution can outrank decade-old competitors. Also featured in Google AI Overview and referenced by ChatGPT — proving cross-platform content authority.</p>
+            </div>
+ 
+            <a href="https://docs.google.com/presentation/d/1HdniJv6q502qivzAjEwIA92-E3sgabUPIsG_gJa60JM/edit?usp=sharing" target="_blank" class="case-link">
+                View full Visible SERP case study
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+        </div>
+    </div>
+</section>
+ 
+<div class="divider"><hr></div>
+ 
+<!-- HOW I WORK -->
+<section id="process" class="reveal">
+    <div class="section-label">How I Work</div>
+    <h2 class="section-title">Simple process. No mystery.</h2>
+    <p class="section-desc">You shouldn't need a decoder ring to understand what your marketer is doing. Here's exactly how I operate.</p>
+ 
+    <div class="process-grid">
+        <div class="process-step">
+            <h3>Audit & Diagnose</h3>
+            <p>I dig into your data — analytics, search console, site architecture, competitive landscape. No assumptions. Just evidence. I find where you're bleeding traffic and where the biggest opportunities live.</p>
+        </div>
+        <div class="process-step">
+            <h3>Strategy & Prioritize</h3>
+            <p>A ranked list of what to fix, build, and optimize — ordered by impact, not difficulty. You'll know exactly what we're doing, why we're doing it, and what outcome we're targeting.</p>
+        </div>
+        <div class="process-step">
+            <h3>Execute & Ship</h3>
+            <p>I do the work. Technical fixes, content strategy, on-page optimization, link building — whatever the strategy calls for. No handoffs to juniors. No black boxes.</p>
+        </div>
+        <div class="process-step">
+            <h3>Measure & Iterate</h3>
+            <p>Monthly reporting with real metrics, not vanity dashboards. We review what moved, what didn't, and adjust. Growth compounds when you keep learning from the data.</p>
+        </div>
+    </div>
+</section>
+ 
+<div class="divider"><hr></div>
+ 
+<!-- WHY ME -->
+<section id="why" class="reveal">
+    <div class="section-label">Why Me</div>
+    <h2 class="section-title">What you get vs. what you're used to.</h2>
+    <p class="section-desc">If you've been burned by agencies that talk big and deliver PowerPoints, I get it. Here's how I'm different.</p>
+ 
+    <div class="why-grid">
+        <div class="why-card">
+            <h3><span>🎯</span> Outcomes, Not Outputs</h3>
+            <p>I don't measure success in blog posts published or keywords tracked. I measure it in traffic that converts, revenue that grows, and rankings that actually matter for your business.</p>
+        </div>
+        <div class="why-card">
+            <h3><span>🔬</span> I Think Before I Build</h3>
+            <p>Every campaign starts with research, competitive analysis, and strategy — not a template. The reason my results are outliers is because I don't treat SEO like a checklist.</p>
+        </div>
+        <div class="why-card">
+            <h3><span>📊</span> You See Everything</h3>
+            <p>Full access to dashboards, reports, and data. I explain what I'm doing in plain language. If you don't understand the strategy, that's my failure, not yours.</p>
+        </div>
+        <div class="why-card">
+            <h3><span>⚡</span> Global Brand Tested</h3>
+            <p>I've managed multi-regional SEO for Nestlé, worked across 6+ markets, and driven growth for everything from e-commerce to SaaS to iGaming. I adapt to your industry — not the other way around.</p>
+        </div>
+        <div class="why-card">
+            <h3><span>🧠</span> AI-Era Ready</h3>
+            <p>I've ranked content in Google AI Overviews and gotten referenced by ChatGPT. The search landscape is changing fast — I'm already operating in the new paradigm.</p>
+        </div>
+        <div class="why-card">
+            <h3><span>🤝</span> No Lock-In, No BS</h3>
+            <p>I don't do 12-month retainers with exit clauses. If my work isn't delivering, you should be able to walk. The results are what keep clients around — not contracts.</p>
+        </div>
+    </div>
+</section>
+ 
+<div class="divider"><hr></div>
+ 
+<!-- SOCIAL PROOF / CREDIBILITY -->
+<section class="reveal">
+    <div class="section-label">Credibility</div>
+    <h2 class="section-title">Brands and industries I've worked across.</h2>
+    <p class="section-desc">From global FMCG giants to scrappy startups — I've operated across diverse markets and verticals.</p>
+ 
+    <div class="brands-bar">
+        <span class="brand-pill">Nestlé</span>
+        <span class="brand-pill">Maggi</span>
+        <span class="brand-pill">Purina</span>
+        <span class="brand-pill">Nescafé</span>
+        <span class="brand-pill">Starbucks</span>
+        <span class="brand-pill">Dolce Gusto</span>
+        <span class="brand-pill">Shopito</span>
+        <span class="brand-pill">Visible SERP</span>
+        <span class="brand-pill">EmbedSocial</span>
+        <span class="brand-pill">Intertec</span>
+    </div>
+ 
+    <div class="industries-list">
+        <span class="industry-tag">E-Commerce</span>
+        <span class="industry-tag">SaaS</span>
+        <span class="industry-tag">FMCG / CPG</span>
+        <span class="industry-tag">iGaming</span>
+        <span class="industry-tag">Food & Beverage</span>
+        <span class="industry-tag">Health & Wellness</span>
+        <span class="industry-tag">EdTech</span>
+        <span class="industry-tag">Technology</span>
+        <span class="industry-tag">Events & Hospitality</span>
+    </div>
+</section>
+ 
+<!-- FINAL CTA -->
+<div class="divider"><hr></div>
+<section class="final-cta">
+    <h2>Ready to stop guessing and start <em>growing?</em></h2>
+    <p>If your organic traffic is flat, your migration went sideways, or you just need someone who actually knows what they're doing — let's talk. No pitch decks. Just a conversation about what's possible.</p>
+    <div class="hero-ctas">
+        <a href="mailto:grualek@gmail.com" class="btn-primary">
+            Get in Touch
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/aleksandargrujoski/" target="_blank" class="btn-secondary">Connect on LinkedIn</a>
+    </div>
+    <p class="final-note">Based in North Macedonia. Working with clients globally. Remote-first since 2019.</p>
+</section>
+ 
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <p>&copy; 2026 Aleksandar Grujoski. Built on results, not promises.</p>
+        <div class="footer-links">
+            <a href="https://www.linkedin.com/in/aleksandargrujoski/" target="_blank">LinkedIn</a>
+            <a href="mailto:grualek@gmail.com">Email</a>
+            <a href="https://sites.google.com/view/portfolio-aleksandar-grujoski/" target="_blank">Portfolio</a>
+        </div>
+    </div>
+</footer>
+ 
+<script>
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+ 
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+ 
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                document.querySelector('.nav-links')?.classList.remove('open');
+            }
+        });
+    });
+</script>
+ 
+</body>
+</html>
